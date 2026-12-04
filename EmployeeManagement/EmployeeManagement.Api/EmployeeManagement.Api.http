@@ -1,0 +1,16 @@
+@api = https://localhost:7054
+
+GET {{api}}/api/employees
+Accept: application/json
+
+###
+
+GET {{api}}/api/employees/1
+Accept: application/json
+
+###
+
+GET {{api}}/api/departments
+Accept: application/json
+
+###

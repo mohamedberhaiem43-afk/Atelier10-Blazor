@@ -1,0 +1,37 @@
+@page "/EmployeeDetails/{id}"
+@page "/EmployeeDetails"
+@inherits EmployeeDetailsBase
+
+<PageTitle>Employee Details</PageTitle>
+
+@if (Employee == null || Employee.Department == null)
+{
+    <div class="spinner"></div>
+}
+else
+{
+    <div class="row justify-content-center m-3">
+        <div class="col-sm-8">
+            <div class="card">
+                <div class="card-header">
+                    <h1>@Employee.FirstName @Employee.LastName</h1>
+                </div>
+
+                <div class="card-body text-center">
+                    <img class="card-img-top" src="@Employee.PhotoPath"
+                         alt="@Employee.FirstName @Employee.LastName" />
+
+                    <h4>Employee ID : @Employee.EmployeeId</h4>
+                    <h4>Email : @Employee.Email</h4>
+                    <h4>BirthDate : @Employee.DateOfBirth.ToShortDateString()</h4>
+                    <h4>Departement : @Employee.Department.DepartmentName</h4>
+                </div>
+                <div class="card-footer text-center">
+                    <a href="EmployeeList" class="btn btn-primary">Back</a>
+                    <a href="@($"editemployee/{Employee.EmployeeId}")" class="btn btn-primary">Edit</a>
+                    <button type="button" class="btn btn-danger">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
